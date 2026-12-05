@@ -204,7 +204,7 @@ const binfo=c=>{const b=BM[c];return b?`${b[0]} · ${b[1]} · AM ${b[2]} · ${b[
 const RL={agency:"Agency",area:"Area",branch:"สาขา",admin:"ผู้ดูแล (เห็นทั้งหมด)"};
 const scopeTxt=a=>!a?"":a.role==="branch"?(a.scope||[]).map(c=>BM[c]?bl(BM[c]):c).join(", "):a.role==="admin"?"ทุกสาขา":String(a.scope||"");
 
-let tok=null,me=null,C=[],chg=null,tab="add",ag="",editId=null,brSel="",drafts={},ACC={},PWC={};
+let tok=null,me=null,C=[],chg=null,tab="gate",ag="",editId=null,brSel="",drafts={},ACC={},PWC={};
 
 /* ---------- API ---------- */
 const store={get(){try{return localStorage.getItem("tsi-t")||sessionStorage.getItem("tsi-t")}catch(x){return null}},

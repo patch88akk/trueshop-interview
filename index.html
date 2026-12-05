@@ -24,7 +24,7 @@ label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 .tabs{display:flex;gap:4px;flex-wrap:wrap;margin-top:20px;border-bottom:1px solid var(--line)}
 .tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 14px;color:var(--mut)}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:18px}
 .st{background:var(--pan);border-radius:10px;padding:10px 14px}.st b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
 .st span{font-size:13.5px;color:var(--mut)}
 @media(max-width:600px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -43,7 +43,7 @@ th{font-size:13.5px;color:var(--mut);font-weight:600;white-space:nowrap}
 .nw{white-space:nowrap}
 .pill{display:inline-block;padding:1px 10px;border-radius:12px;font-size:13px;font-weight:600;white-space:nowrap}
 .p0{background:light-dark(#fdeee0,#3a2a14);color:var(--wait)}.p1{background:light-dark(#e3eef7,#16293a);color:var(--blue)}
-.p2{background:light-dark(#e2f3e8,#143222);color:var(--ok)}.p3{background:light-dark(#fde5e4,#3a1715);color:var(--red)}
+.p2{background:light-dark(#e2f3e8,#143222);color:var(--ok)}.p3{background:light-dark(#fde5e4,#3a1715);color:var(--red)}.p4{background:light-dark(#ececec,#2c2c2c);color:var(--mut)}
 .lnk{background:none;border:0;min-height:36px;padding:4px 8px;color:var(--blue);font-weight:600}
 .lnk.del{color:var(--red)}
 .empty{padding:28px;text-align:center;color:var(--mut);background:var(--pan);border-radius:10px}
@@ -61,7 +61,7 @@ th{font-size:13.5px;color:var(--mut);font-weight:600;white-space:nowrap}
 
 <header class="band top"><div class="wrap">
   <h1>นัดสัมภาษณ์ผู้สมัคร True Shop</h1>
-  <p class="mut" style="margin:6px 0 0">1. Agency ใส่ข้อมูลผู้สมัคร<br>2. Agency / Area / สาขา ใส่นัดวันสัมภาษณ์<br>3. Area / สาขา ใส่ผลการสัมภาษณ์</p>
+  <p class="mut" style="margin:6px 0 0">1. Agency ใส่ข้อมูลผู้สมัคร<br>2. Agency / Area / สาขา ใส่นัดวันสัมภาษณ์<br>3. Agency / Area / สาขา ใส่ผลการสัมภาษณ์</p>
   <div class="who" id="who"></div>
   <div class="stats" id="stats" hidden></div>
   <div class="note" id="note" hidden></div>
@@ -149,7 +149,7 @@ th{font-size:13.5px;color:var(--mut);font-weight:600;white-space:nowrap}
     <select id="frrh"><option value="">ทุก RRH</option></select>
     <select id="far"><option value="">ทุก Area</option></select>
     <select id="fag"><option value="">ทุก Agency</option></select>
-    <select id="fst"><option value="">ทุกสถานะ</option><option>รอนัด</option><option>นัดแล้ว</option><option>ผ่าน</option><option>ไม่ผ่าน</option></select>
+    <select id="fst"><option value="">ทุกสถานะ</option><option>รอนัด</option><option>นัดแล้ว</option><option>ผ่าน</option><option>ไม่ผ่าน</option><option>สละสิทธิ์</option></select>
     <input id="fq" placeholder="ค้นหา">
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
@@ -192,8 +192,8 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 let BR=[],AG=[],SELF="สาขาสรรหาเอง",BM={},areas=[],rrhs=[];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const S=c=>!c.date?0:!c.result?1:c.result==="ผ่าน"?2:3;
-const SN=["รอนัด","นัดแล้ว","ผ่าน","ไม่ผ่าน"];
+const S=c=>c.result==="สละสิทธิ์"?4:!c.date?0:!c.result?1:c.result==="ผ่าน"?2:3;
+const SN=["รอนัด","นัดแล้ว","ผ่าน","ไม่ผ่าน","สละสิทธิ์"];
 const pill=c=>{const s=S(c);return `<span class="pill p${s}">${SN[s]}</span>`};
 const fd=d=>{if(!d)return"";const[y,m,dd]=d.split("-");return `${+dd}/${+m}/${y}`};
 const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
@@ -232,7 +232,7 @@ const inScope=c=>{const a=me;if(!a)return false;const b=BM[c.code]||[];
   return a.role==="admin"||(a.role==="agency"&&c.agency===a.scope)||(a.role==="area"&&b[1]===a.scope)||(a.role==="branch"&&(a.scope||[]).includes(c.code))};
 const brOk=code=>{const a=me;if(!a)return false;return a.role==="admin"||a.role==="agency"||(a.role==="area"&&(BM[code]||[])[1]===a.scope)||(a.role==="branch"&&(a.scope||[]).includes(code))};
 const canAdd=()=>["agency","admin"].includes(R());
-const canResult=()=>["area","branch","admin"].includes(R());
+const canResult=()=>["agency","area","branch","admin"].includes(R());
 const agOpts=()=>R()==="agency"?[me.scope]:[...AG];
 const mine=()=>C.filter(inScope);
 
@@ -255,8 +255,8 @@ function readScope(pre){const role=$(pre+"r").value,v=$(pre+"v");
 
 /* ---------- shell ---------- */
 function note(t){$("note").hidden=!t;$("note").textContent=t||""}
-function stats(){const L=mine(),n=[0,0,0,0];L.forEach(c=>n[S(c)]++);
-  $("stats").innerHTML=[["ผู้สมัคร",L.length],["รอนัด",n[0]],["นัดแล้ว รอผล",n[1]],["ผ่าน",n[2]],["ไม่ผ่าน",n[3]]].map(([l,v])=>`<div class="st"><b>${v}</b><span>${l}</span></div>`).join("")}
+function stats(){const L=mine(),n=[0,0,0,0,0];L.forEach(c=>n[S(c)]++);
+  $("stats").innerHTML=[["ผู้สมัคร",L.length],["รอนัด",n[0]],["นัดแล้ว รอผล",n[1]],["ผ่าน",n[2]],["ไม่ผ่าน",n[3]],["สละสิทธิ์",n[4]]].map(([l,v])=>`<div class="st"><b>${v}</b><span>${l}</span></div>`).join("")}
 function show(t){tab=t;document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
   ["gate","add","br","all","acl"].forEach(k=>$("t-"+k).hidden=k!==t);
   if(t==="acl")loadAccts();render()}
@@ -384,7 +384,7 @@ function renderBr(){renderBrList();const b=BM[brSel];
       <div style="grid-column:1/-1"><label>สถานที่นัดสัมภาษณ์ *</label><input name="loc" placeholder="เช่น หน้าร้าน True Shop สาขา…, ห้องประชุมชั้น 3 หรือ VDO Call (ใส่ลิงก์)" value="${esc(val(c,"loc")||b[4])}"></div>
       <div><label>ID พนักงานผู้สัมภาษณ์</label><input name="iid" inputmode="numeric" value="${esc(val(c,"iid"))}"></div>
       <div><label>ชื่อ-นามสกุล ผู้สัมภาษณ์</label><input name="iname" value="${esc(val(c,"iname"))}"></div>
-      <div><label>ผลการสัมภาษณ์</label>${cr?`<select name="result">${["","ผ่าน","ไม่ผ่าน"].map(o=>`<option value="${o}" ${o===r?"selected":""}>${o||"ยังไม่มีผล"}</option>`).join("")}</select>`:`<div class="ro">${esc(c.result||"รอ Area / สาขา ใส่ผล")}</div>`}</div>
+      <div><label>ผลการสัมภาษณ์</label>${cr?`<select name="result">${["","ผ่าน","ไม่ผ่าน","สละสิทธิ์"].map(o=>`<option value="${o}" ${o===r?"selected":""}>${o||"ยังไม่มีผล"}</option>`).join("")}</select>`:`<div class="ro">${esc(c.result||"รอใส่ผล")}</div>`}</div>
       <div style="grid-column:1/-1"><label>เหตุผลที่ไม่ผ่าน <span data-rs ${r==="ไม่ผ่าน"?"":"hidden"}>* (ต้องกรอก)</span></label>${cr?`<input name="reason" value="${esc(val(c,"reason"))}">`:`<div class="ro">${esc(c.reason)||"-"}</div>`}</div>
     </div>
     <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap"><button class="pri">บันทึก</button><span class="err" style="margin:0"></span>
@@ -399,8 +399,8 @@ $("bc").onsubmit=async e=>{e.preventDefault();const f=e.target,id=f.dataset.id,e
   if(!canResult()){delete v.result;delete v.reason}
   if(v.date&&!v.time)return er.textContent="ใส่เวลานัดด้วย";
   if(!v.loc)return er.textContent="ใส่สถานที่นัดสัมภาษณ์ด้วย";
-  if(v.result&&!v.date)return er.textContent="ต้องมีวันนัดก่อนใส่ผล";
-  if(v.result&&!v.iname)return er.textContent="ใส่ชื่อผู้สัมภาษณ์ก่อนใส่ผล";
+  if(v.result&&v.result!=="สละสิทธิ์"&&!v.date)return er.textContent="ต้องมีวันนัดก่อนใส่ผล";
+  if(v.result&&v.result!=="สละสิทธิ์"&&!v.iname)return er.textContent="ใส่ชื่อผู้สัมภาษณ์ก่อนใส่ผล";
   if(v.result==="ไม่ผ่าน"&&!v.reason){f.elements.reason&&f.elements.reason.focus();return er.textContent="ผลไม่ผ่าน ต้องกรอกเหตุผลที่ไม่ผ่าน"}
   const btn=f.querySelector("button");btn.disabled=true;er.style.color="var(--mut)";er.textContent="กำลังบันทึก…";
   try{const r=await api("sched",{id,v});upsert(r.c);delete drafts[id];render();

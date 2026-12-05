@@ -228,7 +228,7 @@ const inScope=c=>{const a=me;if(!a)return false;const b=BM[c.code]||[];
 const brOk=code=>{const a=me;if(!a)return false;return a.role==="admin"||a.role==="agency"||(a.role==="area"&&(BM[code]||[])[1]===a.scope)||(a.role==="branch"&&(a.scope||[]).includes(code))};
 const canAdd=()=>["agency","branch","admin"].includes(R());
 const canResult=()=>["area","admin"].includes(R());
-const agOpts=()=>R()==="agency"?[me.scope]:[...AG,SELF];
+const agOpts=()=>R()==="agency"?[me.scope]:[...AG];
 const mine=()=>C.filter(inScope);
 
 /* ---------- scope picker ---------- */
@@ -465,7 +465,7 @@ function render(){if(me)stats();
   $("bar").innerHTML+=areas.map(a=>`<option>${esc(a)}</option>`).join("");
   $("far").innerHTML+=areas.map(a=>`<option>${esc(a)}</option>`).join("");
   $("frrh").innerHTML+=rrhs.map(a=>`<option>${esc(a)}</option>`).join("");
-  $("fag").innerHTML+=[...AG,SELF].map(a=>`<option>${esc(a)}</option>`).join("");
+  $("fag").innerHTML+=[...AG].map(a=>`<option>${esc(a)}</option>`).join("");
   tok=store.get();
   if(tok){$("gload").textContent="กำลังโหลดข้อมูล…";try{await load()}catch(x){tok=null;store.clear()}}
   shell();

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>True Shop Interview</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121416);--ink:light-dark(#151515,#eceae6);--mut:light-dark(#62666b,#a3a7ac);--line:light-dark(#e3e5e8,#2c3035);--pan:light-dark(#f4f6f8,#1b1e22);--red:light-dark(#e3120b,#ff4d44);--ok:light-dark(#137a3a,#53c27e);--wait:light-dark(#a15c00,#f0a83a);--blue:light-dark(#1f5f8b,#6fb0e0)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0;text-wrap:balance}h2{font-size:21px;margin:0 0 12px}
+.mut{color:var(--mut)}.small{font-size:13.5px}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{width:100%;min-height:44px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--pan);cursor:pointer;font-weight:600}
+button:disabled{opacity:.6;cursor:wait}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+.top{border-top:6px solid var(--red);padding-bottom:0}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-top:20px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 14px;color:var(--mut)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+.st{background:var(--pan);border-radius:10px;padding:10px 14px}.st b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.st span{font-size:13.5px;color:var(--mut)}
+@media(max-width:600px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.note{background:light-dark(#fff4e5,#2b2113);border-radius:8px;padding:10px 14px;margin-top:14px;font-size:14.5px}
+.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14.5px}
+.badge{background:var(--ink);color:var(--bg);border-radius:14px;padding:2px 12px;font-weight:600;font-size:13.5px}
+.two{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:40px;padding:6px 14px;border-radius:20px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.binfo{font-size:13.5px;color:var(--mut);margin-top:6px;min-height:20px}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mut);font-weight:600;white-space:nowrap}
+.nw{white-space:nowrap}
+.pill{display:inline-block;padding:1px 10px;border-radius:12px;font-size:13px;font-weight:600;white-space:nowrap}
+.p0{background:light-dark(#fdeee0,#3a2a14);color:var(--wait)}.p1{background:light-dark(#e3eef7,#16293a);color:var(--blue)}
+.p2{background:light-dark(#e2f3e8,#143222);color:var(--ok)}.p3{background:light-dark(#fde5e4,#3a1715);color:var(--red)}
+.lnk{background:none;border:0;min-height:36px;padding:4px 8px;color:var(--blue);font-weight:600}
+.lnk.del{color:var(--red)}
+.empty{padding:28px;text-align:center;color:var(--mut);background:var(--pan);border-radius:10px}
+.gate{max-width:560px}
+.bl{display:grid;gap:6px;max-height:560px;overflow:auto}
+.bl button{display:flex;justify-content:space-between;gap:10px;text-align:left;font-weight:500;background:var(--bg)}
+.bl button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 3px 0 0 var(--red)}
+.cd{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.cd h3{margin:0;font-size:18px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px}
+@media(max-width:700px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ro{min-height:44px;padding:9px 0;color:var(--mut)}
+.flt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media(max-width:800px){.flt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+
+<header class="band top"><div class="wrap">
+  <h1>นัดสัมภาษณ์ผู้สมัคร True Shop</h1>
+  <p class="mut" style="margin:6px 0 0">Agency หรือสาขาใส่รายชื่อผู้สมัคร → นัดวันสัมภาษณ์ → Area ใส่ผลสัมภาษณ์</p>
+  <div class="who" id="who"></div>
+  <div class="stats" id="stats" hidden></div>
+  <div class="note" id="note" hidden></div>
+  <nav class="tabs" role="tablist" id="tabs" hidden>
+    <button role="tab" data-t="add" aria-selected="true">เพิ่มผู้สมัคร</button>
+    <button role="tab" data-t="br" aria-selected="false">นัดสัมภาษณ์ / ผล</button>
+    <button role="tab" data-t="all" aria-selected="false">ภาพรวม</button>
+    <button role="tab" data-t="acl" aria-selected="false">จัดการผู้ใช้</button>
+  </nav>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<section id="t-gate" class="gate">
+  <div class="empty" id="gload">กำลังเชื่อมต่อ…</div>
+  <form class="card" id="lg" hidden autocomplete="on">
+    <h2>เข้าสู่ระบบ</h2>
+    <p class="mut small" style="margin-top:0">ใช้ Username ที่ได้รับ · เข้าครั้งแรกใช้รหัส <b>password</b> แล้วระบบจะให้ตั้งรหัสใหม่</p>
+    <label for="lgu">Username</label><input id="lgu" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="เช่น Agency_PNN, BMA I, 80101185">
+    <label for="lgp">Password</label><input id="lgp" type="password" autocomplete="current-password">
+    <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="lgr" style="width:20px;min-height:20px" checked> จำการเข้าสู่ระบบในเครื่องนี้</label>
+    <div class="err" id="lge"></div>
+    <button class="pri" id="lgb">เข้าสู่ระบบ</button>
+  </form>
+  <form class="card" id="cp" hidden autocomplete="off">
+    <h2 id="cph">ตั้งรหัสผ่านใหม่</h2>
+    <p class="mut small" style="margin-top:0" id="cpt"></p>
+    <p class="small" style="margin:0 0 4px">รหัสผ่านต้องมี <b>8 ตัวพอดี</b> ใช้ตัวอักษรไทย อังกฤษ หรือตัวเลข หรือผสมกันก็ได้ (ห้ามเว้นวรรคหรือสัญลักษณ์ และห้ามใช้คำว่า password)</p>
+    <label for="cp1">รหัสผ่านใหม่</label><input id="cp1" type="password" autocomplete="new-password">
+    <div class="small mut" id="cpn">0 / 8 ตัว</div>
+    <label for="cp2">ยืนยันรหัสผ่านใหม่</label><input id="cp2" type="password" autocomplete="new-password">
+    <div class="err" id="cpe"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" id="cpb">บันทึกรหัสผ่าน</button><button type="button" id="cpx">ยกเลิก</button></div>
+  </form>
+</section>
+
+<section id="t-add" hidden>
+  <div class="two">
+    <form class="card" id="af" autocomplete="off">
+      <h2 id="afh">เพิ่มผู้สมัคร</h2>
+      <label>Agency / แหล่งที่มา</label><div class="chips" id="agc"></div>
+      <label for="aar">Area</label>
+      <select id="aar"><option value="">เลือก Area</option></select>
+      <label for="abr">สาขา</label>
+      <select id="abr" disabled><option value="">เลือก Area ก่อน</option></select>
+      <div class="binfo" id="abi"></div>
+      <label for="anm">ชื่อ-นามสกุล ผู้สมัคร (ภาษาไทย ไม่ต้องใส่คำนำหน้า)</label><input id="anm">
+      <label for="aph">เบอร์ติดต่อ</label><input id="aph" inputmode="tel" placeholder="08xxxxxxxx">
+      <label for="aem">อีเมลติดต่อ</label><input id="aem" type="email" inputmode="email">
+      <div class="err" id="aer"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" id="asv">เพิ่มผู้สมัคร</button><button type="button" id="acn" hidden>ยกเลิกแก้ไข</button></div>
+    </form>
+    <div>
+      <h2 id="alh">รายชื่อที่ส่งแล้ว</h2>
+      <input id="aq" placeholder="ค้นหาชื่อ เบอร์ หรือสาขา" style="margin-bottom:10px">
+      <div id="al"></div>
+    </div>
+  </div>
+</section>
+
+<section id="t-br" hidden>
+  <div class="two">
+    <div class="card">
+      <h2>เลือกสาขา</h2>
+      <input id="bbr" list="brl" placeholder="พิมพ์รหัส WW หรือชื่อสาขา">
+      <div id="barw"><label for="bar">หรือดูตาม Area</label>
+      <select id="bar"><option value="">สาขาที่มีผู้สมัคร</option></select></div>
+      <p class="small mut" style="margin:10px 0 6px">ตัวเลข = รอนัด / ผู้สมัครทั้งหมด</p>
+      <div class="bl" id="bl"></div>
+    </div>
+    <div>
+      <h2 id="bh">ยังไม่ได้เลือกสาขา</h2><div class="binfo" id="bi"></div>
+      <div id="bc" style="margin-top:12px"></div>
+    </div>
+  </div>
+</section>
+
+<section id="t-all" hidden>
+  <div class="flt">
+    <select id="frrh"><option value="">ทุก RRH</option></select>
+    <select id="far"><option value="">ทุก Area</option></select>
+    <select id="fag"><option value="">ทุก Agency</option></select>
+    <select id="fst"><option value="">ทุกสถานะ</option><option>รอนัด</option><option>นัดแล้ว</option><option>ผ่าน</option><option>ไม่ผ่าน</option></select>
+    <input id="fq" placeholder="ค้นหา">
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+    <button id="cpy">คัดลอกไปวางใน Excel</button><button id="dl">ดาวน์โหลด CSV</button><button id="rf">โหลดข้อมูลล่าสุด</button><span class="small mut" id="cpm"></span>
+  </div>
+  <div class="scroll"><table id="at"></table></div>
+</section>
+
+<section id="t-acl" hidden>
+  <div class="two">
+    <form class="card" id="xf" autocomplete="off">
+      <h2 id="xfh">เพิ่มบัญชี</h2>
+      <p class="small mut" style="margin-top:0">บัญชีมาตรฐาน (Admin, Agency, Area, สาขา) สร้างให้แล้ว ใช้ฟอร์มนี้เพิ่มบัญชีอื่นหรือแก้ขอบเขต · บัญชีใหม่ใช้รหัสเริ่มต้น password</p>
+      <label for="xu">Username</label><input id="xu" autocapitalize="off" spellcheck="false">
+      <label for="xlb">ชื่อ / หน่วยงาน (ไม่บังคับ)</label><input id="xlb">
+      <div id="xs"></div>
+      <div class="err" id="xe"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" id="xsv">บันทึกบัญชี</button><button type="button" id="xc">ล้าง</button></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:20px 0 12px">
+      <button type="button" id="gen">คืนค่ารายชื่อบัญชีมาตรฐาน</button><div class="small mut" id="genm" style="margin-top:6px">สร้างบัญชีมาตรฐานที่ขาดไปใหม่ (บัญชีที่มีอยู่และรหัสที่ผู้ใช้ตั้งไว้ไม่ถูกเปลี่ยน)</div>
+    </form>
+    <div>
+      <h2 id="xlh">บัญชีผู้ใช้</h2>
+      <div class="flt" style="grid-template-columns:repeat(3,minmax(0,1fr))"><select id="xfr"><option value="">ทุกบทบาท</option><option value="admin">ผู้ดูแล</option><option value="agency">Agency</option><option value="area">Area</option><option value="branch">สาขา</option></select><select id="xfs"><option value="">ทุกสถานะรหัส</option><option value="0">ยังใช้รหัสเริ่มต้น</option><option value="1">เปลี่ยนแล้ว</option></select><input id="xfq" placeholder="ค้นหา"></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><button id="xcp">คัดลอกรายชื่อบัญชีไปวางใน Excel</button><span class="small mut" id="xcm"></span></div>
+      <div class="scroll" id="xl"></div>
+    </div>
+  </div>
+</section>
+</div></main>
+<datalist id="brl"></datalist>
+
+<script>
+/* ====== ใส่ URL ของ Web App จาก Google Apps Script ตรงนี้ ====== */
+const API = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+/* ============================================================= */
+{
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+
+let BR=[],AG=[],SELF="สาขาสรรหาเอง",BM={},areas=[],rrhs=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const S=c=>!c.date?0:!c.result?1:c.result==="ผ่าน"?2:3;
+const SN=["รอนัด","นัดแล้ว","ผ่าน","ไม่ผ่าน"];
+const pill=c=>{const s=S(c);return `<span class="pill p${s}">${SN[s]}</span>`};
+const fd=d=>{if(!d)return"";const[y,m,dd]=d.split("-");return `${+dd}/${+m}/${y}`};
+const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
+const bl=b=>`${b[3]} · ${b[4]}`;
+const codeOf=v=>{const m=String(v).match(/^\s*(\d{8})/);return m&&BM[m[1]]?m[1]:(BR.find(b=>b[4].toLowerCase()===String(v).trim().toLowerCase())||[])[3]||""};
+const codesOf=v=>[...new Set(String(v).split(/[,\n]/).map(codeOf).filter(Boolean))];
+const binfo=c=>{const b=BM[c];return b?`${b[0]} · ${b[1]} · AM ${b[2]} · ${b[5]} · Size ${b[6]}`:""};
+const RL={agency:"Agency",area:"Area",branch:"สาขา",admin:"ผู้ดูแล (เห็นทั้งหมด)"};
+const scopeTxt=a=>!a?"":a.role==="branch"?(a.scope||[]).map(c=>BM[c]?bl(BM[c]):c).join(", "):a.role==="admin"?"ทุกสาขา":String(a.scope||"");
+
+let tok=null,me=null,C=[],chg=null,tab="add",ag="",editId=null,brSel="",drafts={},ACC={},PWC={};
+
+/* ---------- API ---------- */
+const store={get(){try{return localStorage.getItem("tsi-t")||sessionStorage.getItem("tsi-t")}catch(x){return null}},
+  set(t,rem){try{this.clear();(rem?localStorage:sessionStorage).setItem("tsi-t",t)}catch(x){}},
+  rem(){try{return !!localStorage.getItem("tsi-t")}catch(x){return false}},
+  clear(){try{localStorage.removeItem("tsi-t");sessionStorage.removeItem("tsi-t")}catch(x){}}};
+async function api(a,d={}){
+  let r;
+  try{r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({a,t:tok,...d})}).then(x=>x.json())}
+  catch(x){throw new Error("เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง")}
+  if(!r.ok&&r.err==="auth"){logout();note("หมดเวลาการเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่");throw new Error("กรุณาเข้าสู่ระบบใหม่")}
+  if(!r.ok)throw new Error(r.err||"เกิดข้อผิดพลาด");
+  return r}
+async function load(quiet){const r=await api("list");me=r.me;
+  const same=JSON.stringify(r.cands)===JSON.stringify(C);C=r.cands;
+  if(quiet&&(same||document.activeElement?.closest?.("main form")))return;
+  shell()}
+setInterval(()=>{if(me&&!document.hidden)load(true).catch(()=>{})},45000);
+document.addEventListener("visibilitychange",()=>{if(me&&!document.hidden)load(true).catch(()=>{})});
+const upsert=c=>{const i=C.findIndex(x=>x.id===c.id);if(i<0)C.push(c);else C[i]=c};
+
+/* ---------- role helpers ---------- */
+const R=()=>me?me.role:"";
+const inScope=c=>{const a=me;if(!a)return false;const b=BM[c.code]||[];
+  return a.role==="admin"||(a.role==="agency"&&c.agency===a.scope)||(a.role==="area"&&b[1]===a.scope)||(a.role==="branch"&&(a.scope||[]).includes(c.code))};
+const brOk=code=>{const a=me;if(!a)return false;return a.role==="admin"||a.role==="agency"||(a.role==="area"&&(BM[code]||[])[1]===a.scope)||(a.role==="branch"&&(a.scope||[]).includes(code))};
+const canAdd=()=>["agency","branch","admin"].includes(R());
+const canResult=()=>["area","admin"].includes(R());
+const agOpts=()=>R()==="agency"?[me.scope]:[...AG,SELF];
+const mine=()=>C.filter(inScope);
+
+/* ---------- scope picker ---------- */
+function scopeUI(el,pre,val){
+  el.innerHTML=`<label for="${pre}r">บทบาท</label><select id="${pre}r">${Object.entries(RL).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select><div id="${pre}w"></div>`;
+  const r=$(pre+"r");if(val)r.value=val.role;
+  const draw=()=>{const k=r.value,w=$(pre+"w");
+    w.innerHTML=k==="agency"?`<label for="${pre}v">Agency</label><select id="${pre}v">${AG.map(a=>`<option>${a}</option>`).join("")}</select>`
+     :k==="area"?`<label for="${pre}v">Area</label><select id="${pre}v">${areas.map(a=>`<option>${esc(a)}</option>`).join("")}</select>`
+     :k==="branch"?`<label for="${pre}v">สาขา (ใส่ได้หลายสาขา คั่นด้วย ,)</label><input id="${pre}v" list="brl" placeholder="รหัส WW เช่น 80101185"><div class="binfo" id="${pre}i"></div>`:"";
+    const v=$(pre+"v");if(!v)return;
+    if(val&&val.role===k)v.value=k==="branch"?(val.scope||[]).join(", "):val.scope;
+    if(k==="branch"){const f=()=>$(pre+"i").textContent=codesOf(v.value).map(c=>BM[c][4]).join(" · ");v.oninput=f;f()}};
+  r.onchange=()=>{val=null;draw()};draw()}
+function readScope(pre){const role=$(pre+"r").value,v=$(pre+"v");
+  if(role==="admin")return{role,scope:""};
+  if(role==="branch"){const s=codesOf(v.value);return s.length?{role,scope:s}:null}
+  return v.value?{role,scope:v.value}:null}
+
+/* ---------- shell ---------- */
+function note(t){$("note").hidden=!t;$("note").textContent=t||""}
+function stats(){const L=mine(),n=[0,0,0,0];L.forEach(c=>n[S(c)]++);
+  $("stats").innerHTML=[["ผู้สมัคร",L.length],["รอนัด",n[0]],["นัดแล้ว รอผล",n[1]],["ผ่าน",n[2]],["ไม่ผ่าน",n[3]]].map(([l,v])=>`<div class="st"><b>${v}</b><span>${l}</span></div>`).join("")}
+function show(t){tab=t;document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
+  ["gate","add","br","all","acl"].forEach(k=>$("t-"+k).hidden=k!==t);
+  if(t==="acl")loadAccts();render()}
+$("tabs").onclick=e=>{const t=e.target.dataset.t;if(t)show(t)};
+function shell(){
+  const w=$("who");
+  if(chg||!me){w.innerHTML="";$("tabs").hidden=true;$("stats").hidden=true;return show("gate")}
+  w.innerHTML=`<span>เข้าใช้ในฐานะ</span><span class="badge">${esc(RL[me.role]||me.role)}</span><span class="mut">${esc(me.role==="branch"?scopeTxt(me):me.label||scopeTxt(me))}</span><span class="mut">· ${esc(me.u)}</span><button class="lnk" id="chp">เปลี่ยนรหัสผ่าน</button><button class="lnk" id="lo">ออกจากระบบ</button>`;
+  $("tabs").hidden=false;$("stats").hidden=false;
+  $("tabs").querySelector('[data-t=add]').hidden=!canAdd();$("tabs").querySelector('[data-t=acl]').hidden=R()!=="admin";
+  $("barw").hidden=!["admin","agency"].includes(R());
+  if(R()==="branch"&&me.scope.length===1&&!brSel)brSel=me.scope[0];
+  if(R()==="area")$("bar").value=me.scope;
+  if(!agOpts().includes(ag))ag=agOpts()[0];
+  if(tab==="gate"||(tab==="add"&&!canAdd())||(tab==="acl"&&R()!=="admin"))return show(canAdd()?"add":"br");
+  render()}
+function logout(){tok=null;me=null;chg=null;C=[];store.clear();brSel="";drafts={};aKey="";shell()}
+
+/* ---------- login ---------- */
+const pwOk=p=>/^[A-Za-z0-9฀-๿]+$/.test(p)&&[...p].length===8&&p.toLowerCase()!=="password";
+function renderGate(){const ok=!!BR.length;$("gload").hidden=ok;$("lg").hidden=!ok||!!chg;$("cp").hidden=!chg;
+  if(chg){$("cph").textContent=chg.first?"ตั้งรหัสผ่านใหม่ก่อนเข้าใช้งาน":"เปลี่ยนรหัสผ่าน";
+    $("cpt").textContent=`บัญชี ${chg.u}`+(chg.first?" · เข้าใช้ครั้งแรกต้องตั้งรหัสผ่านของตัวเอง":"")}}
+$("lg").onsubmit=async e=>{e.preventDefault();const er=$("lge"),u=$("lgu").value.trim(),p=$("lgp").value;er.textContent="";
+  if(!u||!p)return er.textContent="ใส่ Username และ Password";
+  $("lgb").disabled=true;
+  try{const r=await api("login",{u,p});$("lgp").value="";
+    if(r.first){chg={u:r.u,first:true,rem:$("lgr").checked};renderGate();$("cp1").focus()}
+    else{tok=r.t;me=r.me;store.set(tok,$("lgr").checked);await load()}}
+  catch(x){er.textContent=x.message}
+  $("lgb").disabled=false};
+$("cp1").oninput=()=>{const n=[...$("cp1").value].length;$("cpn").textContent=`${n} / 8 ตัว`;$("cpn").style.color=n===8?"var(--ok)":""};
+$("cpx").onclick=()=>{chg=null;["cp1","cp2"].forEach(i=>$(i).value="");$("cpe").textContent="";shell()};
+$("cp").onsubmit=async e=>{e.preventDefault();const er=$("cpe"),p=$("cp1").value.normalize("NFC");er.textContent="";
+  if(!pwOk(p))return er.textContent=p.toLowerCase()==="password"?"ห้ามใช้คำว่า password":"รหัสต้องเป็นตัวอักษรไทย/อังกฤษ หรือตัวเลข 8 ตัวพอดี";
+  if(p!==$("cp2").value.normalize("NFC"))return er.textContent="ยืนยันรหัสผ่านไม่ตรงกัน";
+  $("cpb").disabled=true;
+  try{const r=await api("setpw",chg.first?{u:chg.u,cur:"password",p,t:null}:{p});
+    const rem=chg.first?chg.rem:store.rem();tok=r.t;me=r.me;store.set(tok,rem);
+    chg=null;["cp1","cp2"].forEach(i=>$(i).value="");await load();note("ตั้งรหัสผ่านเรียบร้อย");setTimeout(()=>note(""),4000)}
+  catch(x){er.textContent=x.message}
+  $("cpb").disabled=false};
+$("who").onclick=e=>{if(e.target.id==="lo")logout();
+  if(e.target.id==="chp"&&me){chg={u:me.u,first:false};shell()}};
+
+/* ---------- add candidates ---------- */
+function agChips(){const o=agOpts();$("agc").innerHTML=o.map(a=>`<button type="button" aria-pressed="${a===ag}" data-a="${esc(a)}" ${o.length<2?"disabled":""}>${esc(a)}</button>`).join("")}
+$("agc").onclick=e=>{const a=e.target.dataset.a;if(!a)return;ag=a;agChips()};
+let aKey="";
+const areaOpts=()=>R()==="branch"?[...new Set(me.scope.map(c=>(BM[c]||[])[1]).filter(Boolean))]:areas;
+function fillBr(a,code){const s=$("abr"),L=a?BR.filter(b=>b[1]===a&&brOk(b[3])).sort((x,y)=>x[4].localeCompare(y[4])):[];
+  s.innerHTML=a?`<option value="">เลือกสาขา (${L.length} สาขา)</option>`+L.map(b=>`<option value="${b[3]}">${esc(bl(b))}</option>`).join(""):`<option value="">เลือก Area ก่อน</option>`;
+  s.disabled=!a;s.value=L.some(b=>b[3]===code)?code:"";$("abi").textContent=binfo(s.value)}
+function fillAreas(){const k=R()+JSON.stringify(me.scope);if(k===aKey)return;aKey=k;const o=areaOpts();
+  $("aar").innerHTML=(o.length>1?`<option value="">เลือก Area</option>`:"")+o.map(a=>`<option>${esc(a)}</option>`).join("");
+  fillBr($("aar").value,"")}
+$("aar").onchange=()=>{fillBr($("aar").value,"");if($("aar").value)$("abr").focus()};
+$("abr").onchange=()=>$("abi").textContent=binfo($("abr").value);
+function resetForm(){editId=null;["anm","aph","aem"].forEach(i=>$(i).value="");$("afh").textContent="เพิ่มผู้สมัคร";$("asv").textContent="เพิ่มผู้สมัคร";$("acn").hidden=true;$("aer").textContent="";
+  fillAreas();const one=R()==="branch"&&me.scope.length===1;
+  if(one){const c=me.scope[0];$("aar").value=BM[c][1];fillBr(BM[c][1],c);$("abr").disabled=true}else $("abr").disabled=!$("aar").value;
+  $("aar").disabled=one}
+$("acn").onclick=resetForm;
+$("af").onsubmit=async e=>{e.preventDefault();const er=$("aer");er.style.color="";
+  const code=$("abr").value,name=$("anm").value.trim().replace(/^(นาย|นางสาว|นาง|น\.ส\.|นส\.?)\s*/,""),ph=$("aph").value.replace(/[^\d]/g,""),em=$("aem").value.trim();
+  if(!$("aar").value)return er.textContent="เลือก Area ก่อน";
+  if(!code||!BM[code]||BM[code][1]!==$("aar").value)return er.textContent="เลือกสาขาใน Area ที่เลือก";
+  if(!brOk(code))return er.textContent="สาขานี้อยู่นอกพื้นที่ของคุณ";
+  if(!agOpts().includes(ag))return er.textContent="เลือก Agency / แหล่งที่มา";
+  if(name.split(/\s+/).length<2)return er.textContent="ใส่ทั้งชื่อและนามสกุล";
+  if(!/^0\d{8,9}$/.test(ph))return er.textContent="เบอร์ต้องขึ้นต้นด้วย 0 และมี 9–10 หลัก";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return er.textContent="รูปแบบอีเมลไม่ถูกต้อง";
+  if(C.find(c=>c.phone===ph&&c.code===code&&c.id!==editId))return er.textContent="เบอร์นี้มีผู้สมัครในสาขานี้แล้ว";
+  $("asv").disabled=true;er.textContent="กำลังบันทึก…";er.style.color="var(--mut)";
+  try{const r=await api("save",{c:{id:editId||"",code,name,phone:ph,email:em,agency:ag}});upsert(r.c);
+    const was=editId;resetForm();er.style.color="var(--ok)";er.textContent=was?"บันทึกการแก้ไขแล้ว":`เพิ่ม ${name} แล้ว`;render()}
+  catch(x){er.style.color="";er.textContent=x.message}
+  $("asv").disabled=false};
+function renderAdd(){agChips();fillAreas();if(!editId&&!$("anm").value&&R()==="branch")resetForm();
+  $("alh").textContent=R()==="agency"?`รายชื่อที่ ${me.scope} ส่งแล้ว`:"รายชื่อผู้สมัคร";
+  const q=$("aq").value.trim().toLowerCase();
+  const L=mine().filter(c=>!q||[c.name,c.phone,c.code,(BM[c.code]||[])[4]].join(" ").toLowerCase().includes(q)).sort((a,b)=>(b.createdAt||"").localeCompare(a.createdAt||""));
+  $("al").innerHTML=L.length?`<table class="stack"><thead><tr><th>สาขา</th><th>ผู้สมัคร</th><th>ติดต่อ</th><th>สถานะ</th><th></th></tr></thead><tbody>${L.map(c=>`<tr>
+    <td>${esc((BM[c.code]||[])[4]||c.code)}<div class="small mut">${esc(c.code)} · ${esc(c.agency)}</div></td><td>${esc(c.name)}</td>
+    <td class="nw">${esc(c.phone)}<div class="small mut">${esc(c.email)}</div></td>
+    <td>${pill(c)}${c.date?`<div class="small mut"><span class="nw">${fd(c.date)} ${esc(c.time)}</span>${c.loc?` · ${esc(c.loc)}`:""}</div>`:""}</td>
+    <td class="nw">${!c.result?`<button class="lnk" data-e="${esc(c.id)}">แก้ไข</button><button class="lnk del" data-d="${esc(c.id)}">ลบ</button>`:""}</td></tr>`).join("")}</tbody></table>`
+    :`<div class="empty">${q?"ไม่พบรายการที่ค้นหา":"ยังไม่มีผู้สมัคร"}</div>`}
+$("aq").oninput=renderAdd;
+$("al").onclick=async e=>{const t=e.target;
+  if(t.dataset.e){const c=C.find(x=>x.id===t.dataset.e);if(!c||!inScope(c))return;editId=c.id;if(agOpts().includes(c.agency))ag=c.agency;agChips();
+    {const a=(BM[c.code]||[])[1]||"";$("aar").value=a;fillBr(a,c.code)}$("anm").value=c.name;$("aph").value=c.phone;$("aem").value=c.email;
+    $("afh").textContent="แก้ไขผู้สมัคร";$("asv").textContent="บันทึกแก้ไข";$("acn").hidden=false;$("af").scrollIntoView({behavior:"smooth",block:"start"})}
+  if(t.dataset.d){if(t.dataset.sure){t.disabled=true;try{await api("del",{id:t.dataset.d});C=C.filter(x=>x.id!==t.dataset.d);render()}catch(x){t.textContent="ลบไม่สำเร็จ";t.disabled=false}}
+    else{t.dataset.sure=1;t.textContent="ยืนยันลบ?";setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent="ลบ"}},4000)}}};
+
+/* ---------- schedule / result ---------- */
+$("bbr").onchange=$("bbr").oninput=()=>{const c=codeOf($("bbr").value);if(c&&c!==brSel&&brOk(c)){brSel=c;renderBr()}};
+$("bar").onchange=renderBrList;
+function renderBrList(){const cnt={};mine().forEach(c=>{const k=cnt[c.code]||(cnt[c.code]=[0,0]);k[1]++;if(!c.date)k[0]++});
+  const ar=R()==="area"?me.scope:$("bar").value;
+  const L=R()==="branch"?BR.filter(b=>me.scope.includes(b[3])):ar?BR.filter(b=>b[1]===ar):BR.filter(b=>cnt[b[3]]).sort((a,b)=>cnt[b[3]][0]-cnt[a[3]][0]);
+  $("bl").innerHTML=L.length?L.map(b=>{const k=cnt[b[3]]||[0,0];return `<button aria-pressed="${b[3]===brSel}" data-b="${b[3]}"><span>${esc(b[4])}<span class="small mut" style="display:block">${b[3]}</span></span><span class="nw ${k[0]?"":"mut"}" style="font-weight:700">${k[0]} / ${k[1]}</span></button>`}).join("")
+    :`<div class="empty small">ยังไม่มีผู้สมัคร</div>`}
+$("bl").onclick=e=>{const b=e.target.closest("[data-b]");if(!b)return;brSel=b.dataset.b;$("bbr").value=bl(BM[brSel]);renderBr();if(innerWidth<860)$("bh").scrollIntoView({behavior:"smooth"})};
+const F=["date","time","loc","iid","iname","result","reason","note"];
+const val=(c,f)=>drafts[c.id]&&f in drafts[c.id]?drafts[c.id][f]:(c[f]||"");
+function renderBr(){renderBrList();const b=BM[brSel];
+  if(!b||!brOk(brSel)){$("bh").textContent="ยังไม่ได้เลือกสาขา";$("bi").textContent="";$("bc").innerHTML=`<div class="empty">เลือกสาขาจากช่องค้นหาหรือรายการด้านซ้าย</div>`;return}
+  $("bh").textContent=b[4];$("bi").textContent=`${b[3]} · ${binfo(b[3])}`;
+  const L=mine().filter(c=>c.code===brSel).sort((a,b)=>S(a)-S(b)||(a.createdAt||"").localeCompare(b.createdAt||""));
+  const cr=canResult();
+  $("bc").innerHTML=L.length?L.map(c=>{const r=val(c,"result");return `<form class="cd" data-id="${esc(c.id)}">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>${esc(c.name)}</h3>${pill(c)}</div>
+    <div class="small mut">${esc(c.phone)} · ${esc(c.email)} · ${esc(c.agency)}</div>
+    <div class="g4">
+      <div><label>วันนัดสัมภาษณ์</label><input type="date" name="date" value="${esc(val(c,"date"))}"></div>
+      <div><label>เวลานัด</label><input type="time" name="time" value="${esc(val(c,"time"))}"></div>
+      <div style="grid-column:1/-1"><label>สถานที่นัดสัมภาษณ์</label><input name="loc" placeholder="เช่น หน้าร้าน True Shop สาขา…, ห้องประชุมชั้น 3 หรือ VDO Call (ใส่ลิงก์)" value="${esc(val(c,"loc"))}"></div>
+      <div><label>ID พนักงานผู้สัมภาษณ์</label><input name="iid" inputmode="numeric" value="${esc(val(c,"iid"))}"></div>
+      <div><label>ชื่อ-นามสกุล ผู้สัมภาษณ์</label><input name="iname" value="${esc(val(c,"iname"))}"></div>
+      <div><label>ผลการสัมภาษณ์</label>${cr?`<select name="result">${["","ผ่าน","ไม่ผ่าน"].map(o=>`<option value="${o}" ${o===r?"selected":""}>${o||"ยังไม่มีผล"}</option>`).join("")}</select>`:`<div class="ro">${esc(c.result||"รอ Area ใส่ผล")}</div>`}</div>
+      <div style="grid-column:span 3" ${r==="ไม่ผ่าน"?"":"hidden"} data-rs><label>เหตุผลที่ไม่ผ่าน *</label>${cr?`<input name="reason" value="${esc(val(c,"reason"))}">`:`<div class="ro">${esc(c.reason)}</div>`}</div>
+      <div style="grid-column:1/-1"><label>หมายเหตุ</label><input name="note" value="${esc(val(c,"note"))}"></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap"><button class="pri">บันทึก</button><span class="err" style="margin:0"></span>
+    ${c.updatedAt?`<span class="small mut">แก้ไขล่าสุด ${esc(c.updatedAt)}</span>`:""}</div></form>`}).join("")
+    :`<div class="empty">สาขานี้ยังไม่มีผู้สมัคร</div>`}
+$("bc").oninput=$("bc").onchange=e=>{const f=e.target.closest("form");if(!f||!e.target.name)return;
+  (drafts[f.dataset.id]||(drafts[f.dataset.id]={}))[e.target.name]=e.target.value;
+  if(e.target.name==="result")f.querySelector("[data-rs]").hidden=e.target.value!=="ไม่ผ่าน"};
+$("bc").onsubmit=async e=>{e.preventDefault();const f=e.target,id=f.dataset.id,er=f.querySelector(".err");er.style.color="";
+  const c=C.find(x=>x.id===id);if(!c||!inScope(c))return;
+  const v={};F.forEach(k=>{if(f.elements[k])v[k]=(f.elements[k].value||"").trim()});
+  if(!canResult()){delete v.result;delete v.reason}
+  if(v.date&&!v.time)return er.textContent="ใส่เวลานัดด้วย";
+  if(v.date&&!v.loc)return er.textContent="ใส่สถานที่นัดสัมภาษณ์ด้วย";
+  if(v.result&&!v.date)return er.textContent="ต้องมีวันนัดก่อนใส่ผล";
+  if(v.result&&!v.iname)return er.textContent="ใส่ชื่อผู้สัมภาษณ์ก่อนใส่ผล";
+  if(v.result==="ไม่ผ่าน"&&!v.reason)return er.textContent="ไม่ผ่าน ต้องระบุเหตุผล";
+  const btn=f.querySelector("button");btn.disabled=true;er.style.color="var(--mut)";er.textContent="กำลังบันทึก…";
+  try{const r=await api("sched",{id,v});upsert(r.c);delete drafts[id];render();
+    const f2=document.querySelector(`#bc form[data-id="${CSS.escape(id)}"] .err`);if(f2){f2.style.color="var(--ok)";f2.textContent="บันทึกแล้ว"}}
+  catch(x){er.style.color="";er.textContent=x.message;btn.disabled=false}};
+
+/* ---------- overview ---------- */
+const H=["RRH","Area","Name (AM)","Code WW","Shop","Shop type","Size","ชื่อ-นามสกุล ผู้สมัคร","เบอร์ติดต่อ","E-mail","Agency","วันนัดสัมภาษณ์","เวลานัด","สถานที่นัดสัมภาษณ์","ผลการสัมภาษณ์","ID ผู้สัมภาษณ์","ชื่อ-นามสกุล ผู้สัมภาษณ์","หมายเหตุ"];
+function rows(){const r=$("frrh").value,a=$("far").value,g=$("fag").value,s=$("fst").value,q=$("fq").value.trim().toLowerCase();
+  return mine().map(c=>({c,b:BM[c.code]||["","","",c.code,"","",""]})).filter(({c,b})=>(!r||b[0]===r)&&(!a||b[1]===a)&&(!g||c.agency===g)&&(!s||SN[S(c)]===s)&&(!q||[c.name,c.phone,c.email,b[3],b[4],c.iname].join(" ").toLowerCase().includes(q)))
+   .sort((x,y)=>BR.indexOf(x.b)-BR.indexOf(y.b))}
+const line=({c,b})=>[...b,c.name,c.phone,c.email,c.agency,fd(c.date),c.time,c.loc||"",c.result==="ไม่ผ่าน"?`ไม่ผ่าน: ${c.reason}`:c.result,c.iid,c.iname,c.note];
+function renderAll(){const L=rows();
+  $("at").innerHTML=`<thead><tr>${["สาขา","Area","ผู้สมัคร","ติดต่อ","Agency","นัดสัมภาษณ์","ผู้สัมภาษณ์","สถานะ"].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${L.length?L.map(({c,b})=>`<tr>
+   <td>${esc(b[4])}<div class="small mut">${esc(b[3])}</div></td><td class="small">${esc(b[1])}<div class="mut">${esc(b[2])}</div></td><td>${esc(c.name)}</td>
+   <td class="nw small">${esc(c.phone)}<div class="mut">${esc(c.email)}</div></td><td>${esc(c.agency)}</td>
+   <td><span class="nw">${fd(c.date)} ${esc(c.time)}</span>${c.loc?`<div class="small mut">${esc(c.loc)}</div>`:""}</td><td class="small">${esc(c.iname)}${c.iid?`<div class="mut">${esc(c.iid)}</div>`:""}</td>
+   <td>${pill(c)}${c.result==="ไม่ผ่าน"?`<div class="small mut">${esc(c.reason)}</div>`:""}</td></tr>`).join(""):`<tr><td colspan="8"><div class="empty">ไม่มีรายการ</div></td></tr>`}</tbody>`;
+  $("cpm").textContent=`${L.length} รายการ`}
+["frrh","far","fag","fst"].forEach(i=>$(i).onchange=renderAll);$("fq").oninput=renderAll;
+$("cpy").onclick=async()=>{const t=[H,...rows().map(line)].map(r=>r.map(v=>String(v??"").replace(/[\t\n]/g," ")).join("\t")).join("\n");
+  try{await navigator.clipboard.writeText(t);$("cpm").textContent="คัดลอกแล้ว — วางใน Excel ได้เลย"}catch(x){$("cpm").textContent="คัดลอกไม่ได้ในเบราว์เซอร์นี้"}};
+$("dl").onclick=()=>{const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const t="﻿"+[H,...rows().map(line)].map(r=>r.map(q).join(",")).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv;charset=utf-8"}));a.download=`True_Shop_Interview_${today()}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$("rf").onclick=async()=>{$("rf").disabled=true;try{await load();$("cpm").textContent="อัปเดตแล้ว"}catch(x){$("cpm").textContent=x.message}$("rf").disabled=false};
+
+/* ---------- account management (admin) ---------- */
+async function loadAccts(){try{const r=await api("accts");ACC=r.users;PWC=r.pw;if(tab==="acl")renderAcl()}catch(x){$("xlh").textContent=x.message}}
+$("gen").onclick=async()=>{$("gen").disabled=true;try{const r=await api("std");$("genm").textContent=r.n?`สร้างเพิ่ม ${r.n} บัญชี`:"มีบัญชีมาตรฐานครบแล้ว";await loadAccts()}catch(x){$("genm").textContent=x.message}$("gen").disabled=false};
+function resetX(){["xu","xlb"].forEach(i=>$(i).value="");$("xu").readOnly=false;$("xe").textContent="";$("xfh").textContent="เพิ่มบัญชี";scopeUI($("xs"),"x",null)}
+$("xc").onclick=resetX;
+$("xf").onsubmit=async e=>{e.preventDefault();const er=$("xe");er.style.color="";
+  const u=$("xu").value.trim().replace(/\s+/g," "),sc=readScope("x");
+  if(u.length<2||u.length>40)return er.textContent="Username ยาว 2–40 ตัว";
+  if(!sc)return er.textContent="ระบุขอบเขตให้ครบ";
+  $("xsv").disabled=true;
+  try{await api("acctsave",{isNew:!$("xu").readOnly,acct:{u,...sc,label:$("xlb").value.trim()}});resetX();er.style.color="var(--ok)";er.textContent=`บันทึกบัญชี ${u} แล้ว`;await loadAccts()}
+  catch(x){er.textContent=x.message}
+  $("xsv").disabled=false};
+const ORD=["admin","agency","area","branch"];
+function accRows(){const r=$("xfr").value,st=$("xfs").value,q=$("xfq").value.trim().toLowerCase();
+  return Object.entries(ACC).filter(([k,a])=>a.u&&(!r||a.role===r)&&(!st||(st==="1")===!!PWC[k])&&(!q||[a.u,a.label,scopeTxt(a)].join(" ").toLowerCase().includes(q)))
+   .sort((x,y)=>ORD.indexOf(x[1].role)-ORD.indexOf(y[1].role)||x[1].u.localeCompare(y[1].u))}
+function renderAcl(){const L=accRows(),all=Object.values(ACC).filter(a=>a.u).length,ch=Object.keys(ACC).filter(k=>PWC[k]).length;
+  $("xlh").textContent=all?`บัญชีผู้ใช้ ${all} บัญชี · ตั้งรหัสแล้ว ${ch}`:"กำลังโหลดบัญชี…";
+  $("xl").innerHTML=L.length?`<table class="stack"><thead><tr><th>Username</th><th>บทบาท</th><th>ขอบเขต</th><th>รหัสผ่านล่าสุด</th><th></th></tr></thead><tbody>${L.slice(0,300).map(([k,a])=>`<tr>
+    <td class="nw" style="font-weight:600">${esc(a.u)}</td><td class="nw">${esc(RL[a.role]||"")}</td><td class="small">${esc(a.role==="branch"?scopeTxt(a):a.label||scopeTxt(a))}</td>
+    <td class="small nw">${PWC[k]?`<b style="font-size:15px">${esc(PWC[k].p)}</b><div class="mut">ตั้งเมื่อ ${esc(PWC[k].at||"")}</div>`:`<b style="font-size:15px">password</b><div class="mut">ยังไม่เปลี่ยน</div>`}</td>
+    <td class="nw"><button class="lnk" data-xe="${esc(k)}">แก้ไข</button>${PWC[k]?`<button class="lnk" data-xr="${esc(k)}">รีเซ็ตรหัส</button>`:""}${k===me.k?"":`<button class="lnk del" data-xd="${esc(k)}">ลบ</button>`}</td></tr>`).join("")}</tbody></table>${L.length>300?`<p class="small mut">แสดง 300 จาก ${L.length} — ใช้ตัวกรองเพื่อหาบัญชีอื่น</p>`:""}`
+    :`<div class="empty small">${all?"ไม่พบบัญชีที่ค้นหา":"กำลังโหลด…"}</div>`;
+  if(!$("xs").innerHTML)scopeUI($("xs"),"x",null)}
+["xfr","xfs","xfq"].forEach(i=>$(i).oninput=renderAcl);
+$("xl").onclick=async e=>{const d=e.target.dataset,t=e.target;
+  if(d.xe){const a=ACC[d.xe];$("xu").value=a.u;$("xu").readOnly=true;$("xlb").value=a.label||"";$("xfh").textContent="แก้ไขบัญชี "+a.u;scopeUI($("xs"),"x",a);$("xf").scrollIntoView({behavior:"smooth",block:"start"})}
+  if(d.xr||d.xd){if(!t.dataset.sure){t.dataset.sure=1;t.textContent=d.xr?"ยืนยันรีเซ็ต?":"ยืนยันลบ?";return}
+    t.disabled=true;try{await api(d.xr?"pwreset":"acctdel",{k:d.xr||d.xd});await loadAccts()}catch(x){t.textContent=x.message;t.disabled=false}}};
+$("xcp").onclick=async()=>{const t=[["Username","Password ล่าสุด","บทบาท","RRH","Area","ชื่อ / ขอบเขต","สถานะรหัส"],...accRows().map(([k,a])=>{const b=a.role==="branch"?BM[(a.scope||[])[0]]||[]:[];
+    return [a.u,PWC[k]?PWC[k].p:"password",RL[a.role]||"",b[0]||"",a.role==="area"?a.scope:b[1]||"",a.role==="branch"?scopeTxt(a):a.label||scopeTxt(a),PWC[k]?"ตั้งรหัสเองแล้ว":"ยังใช้รหัสเริ่มต้น"]})].map(r=>r.map(v=>String(v).replace(/[\t\n]/g," ")).join("\t")).join("\n");
+  try{await navigator.clipboard.writeText(t);$("xcm").textContent="คัดลอกแล้ว — วางใน Excel ได้เลย"}catch(x){$("xcm").textContent="คัดลอกไม่ได้ในเบราว์เซอร์นี้"}};
+
+function render(){if(me)stats();
+  if(tab==="gate")renderGate();else if(tab==="add")renderAdd();else if(tab==="br")renderBr();else if(tab==="all")renderAll();else if(tab==="acl")renderAcl()}
+
+/* ---------- start ---------- */
+(async()=>{
+  if(API.startsWith("PASTE")){$("gload").textContent="ยังไม่ได้ใส่ URL ของ Apps Script ในไฟล์ index.html (บรรทัด const API)";return}
+  try{const r=await api("init");BR=r.BR;AG=r.AG;SELF=r.SELF||SELF}
+  catch(x){$("gload").textContent="เชื่อมต่อ Google Sheet ไม่ได้ — "+x.message;return}
+  BR.forEach(b=>BM[b[3]]=b);areas=[...new Set(BR.map(b=>b[1]))];rrhs=[...new Set(BR.map(b=>b[0]))];
+  $("brl").innerHTML=BR.map(b=>`<option value="${esc(bl(b))}">`).join("");
+  $("bar").innerHTML+=areas.map(a=>`<option>${esc(a)}</option>`).join("");
+  $("far").innerHTML+=areas.map(a=>`<option>${esc(a)}</option>`).join("");
+  $("frrh").innerHTML+=rrhs.map(a=>`<option>${esc(a)}</option>`).join("");
+  $("fag").innerHTML+=[...AG,SELF].map(a=>`<option>${esc(a)}</option>`).join("");
+  tok=store.get();
+  if(tok){$("gload").textContent="กำลังโหลดข้อมูล…";try{await load()}catch(x){tok=null;store.clear()}}
+  shell();
+})();
+}
+</script>
+</body></html>

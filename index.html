@@ -61,7 +61,7 @@ th{font-size:13.5px;color:var(--mut);font-weight:600;white-space:nowrap}
 
 <header class="band top"><div class="wrap">
   <h1>นัดสัมภาษณ์ผู้สมัคร True Shop</h1>
-  <p class="mut" style="margin:6px 0 0">Agency หรือสาขาใส่รายชื่อผู้สมัคร → นัดวันสัมภาษณ์ → Area ใส่ผลสัมภาษณ์</p>
+  <p class="mut" style="margin:6px 0 0">1. Agency ใส่ข้อมูลผู้สมัคร<br>2. Agency / Area / สาขา ใส่นัดวันสัมภาษณ์<br>3. Area / สาขา ใส่ผลการสัมภาษณ์</p>
   <div class="who" id="who"></div>
   <div class="stats" id="stats" hidden></div>
   <div class="note" id="note" hidden></div>
@@ -231,8 +231,8 @@ const R=()=>me?me.role:"";
 const inScope=c=>{const a=me;if(!a)return false;const b=BM[c.code]||[];
   return a.role==="admin"||(a.role==="agency"&&c.agency===a.scope)||(a.role==="area"&&b[1]===a.scope)||(a.role==="branch"&&(a.scope||[]).includes(c.code))};
 const brOk=code=>{const a=me;if(!a)return false;return a.role==="admin"||a.role==="agency"||(a.role==="area"&&(BM[code]||[])[1]===a.scope)||(a.role==="branch"&&(a.scope||[]).includes(code))};
-const canAdd=()=>["agency","branch","admin"].includes(R());
-const canResult=()=>["area","admin"].includes(R());
+const canAdd=()=>["agency","admin"].includes(R());
+const canResult=()=>["area","branch","admin"].includes(R());
 const agOpts=()=>R()==="agency"?[me.scope]:[...AG];
 const mine=()=>C.filter(inScope);
 
@@ -384,7 +384,7 @@ function renderBr(){renderBrList();const b=BM[brSel];
       <div style="grid-column:1/-1"><label>สถานที่นัดสัมภาษณ์ *</label><input name="loc" placeholder="เช่น หน้าร้าน True Shop สาขา…, ห้องประชุมชั้น 3 หรือ VDO Call (ใส่ลิงก์)" value="${esc(val(c,"loc")||b[4])}"></div>
       <div><label>ID พนักงานผู้สัมภาษณ์</label><input name="iid" inputmode="numeric" value="${esc(val(c,"iid"))}"></div>
       <div><label>ชื่อ-นามสกุล ผู้สัมภาษณ์</label><input name="iname" value="${esc(val(c,"iname"))}"></div>
-      <div><label>ผลการสัมภาษณ์</label>${cr?`<select name="result">${["","ผ่าน","ไม่ผ่าน"].map(o=>`<option value="${o}" ${o===r?"selected":""}>${o||"ยังไม่มีผล"}</option>`).join("")}</select>`:`<div class="ro">${esc(c.result||"รอ Area ใส่ผล")}</div>`}</div>
+      <div><label>ผลการสัมภาษณ์</label>${cr?`<select name="result">${["","ผ่าน","ไม่ผ่าน"].map(o=>`<option value="${o}" ${o===r?"selected":""}>${o||"ยังไม่มีผล"}</option>`).join("")}</select>`:`<div class="ro">${esc(c.result||"รอ Area / สาขา ใส่ผล")}</div>`}</div>
       <div style="grid-column:1/-1"><label>เหตุผลที่ไม่ผ่าน <span data-rs ${r==="ไม่ผ่าน"?"":"hidden"}>* (ต้องกรอก)</span></label>${cr?`<input name="reason" value="${esc(val(c,"reason"))}">`:`<div class="ro">${esc(c.reason)||"-"}</div>`}</div>
     </div>
     <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap"><button class="pri">บันทึก</button><span class="err" style="margin:0"></span>
